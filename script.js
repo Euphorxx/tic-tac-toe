@@ -55,17 +55,40 @@ function GameController() {
     let activePlayer = players[0];
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
-        console.log(activePlayer)
+    }
+
+    const checkWinner = () => {
+        [a0,a1,a2] = board.getBoard().a;
+        [b0,b1,b2] = board.getBoard().b;
+        [c0,c1,c2] = board.getBoard().c;
+
+        const checkRowA = board.getBoard().a.every(val => val === a0 && val !== '-');
+        const checkRowB = board.getBoard().b.every(val => val === b0 && val !== '-');
+        const checkRowC = board.getBoard().c.every(val => val === c0 && val !== '-');
+        const checkDiagonalA = (a0 === b1 && b1 === c2 && a0 !== '-');
+        const checkDiagonalC = (c0 === b1 && b1 === a2 && c0 !== '-');
+        const checkColOne = (a0 == b0 && b0 == c0 && c0 !== '-');
+        const checkColTwo = (a1 == b1 && b1 == c1 && c1 !== '-');
+        const checkColThree = (a2 == b2 && b2 == c2 && c2 !== '-');
+
+        if (checkRowA || checkRowB || checkRowC || checkDiagonalA || checkDiagonalC || checkColOne || checkColTwo || checkColThree) {
+            console.log(`${activePlayer.name} Wins!`)
+        } else switchPlayerTurn(), playRound();
     }
 
     const playRound = () => {
-        console.log('Goodluck with the Tic Tac Toe!')
-        console.log(`${players[0].name} vs ${players[1].name}`);
         console.log(`${activePlayer.name}'s turn:`)
         board.placeMarker(prompt(`Choose a cell: a0,a1,a2,b0,b1,b2,c0,c1,c2`), activePlayer.marker);
         board.printBoard();
-        switchPlayerTurn();
+        checkWinner();
     }
 
-    return {playRound}
+    const playGame = () => {
+        console.log('Goodluck with the Tic Tac Toe!');
+        console.log(`${players[0].name} vs ${players[1].name}`);
+        playRound();
+    }
+    return {playGame}
 }
+    
+GameController().playGame();
