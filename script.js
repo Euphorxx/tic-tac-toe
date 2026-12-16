@@ -84,7 +84,7 @@ function GameController() {
 
     const playRound = () => {
         console.log(`${activePlayer.name}'s turn:`)
-        board.placeMarker(prompt(`Choose a cell: a0,a1,a2,b0,b1,b2,c0,c1,c2`), activePlayer.marker);
+        board.placeMarker(prompt(`Choose a cell:\n a0  |  a1  |  a2\n_____   _____   _____\n b0  |  b1  |  b2\n_____   _____   _____\n c0  |  c1   |  c2`), activePlayer.marker);
         board.printBoard();
         checkWinner();
     }
