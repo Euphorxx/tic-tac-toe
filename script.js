@@ -73,6 +73,12 @@ function GameController() {
 
         if (checkRowA || checkRowB || checkRowC || checkDiagonalA || checkDiagonalC || checkColOne || checkColTwo || checkColThree) {
             console.log(`${activePlayer.name} Wins!`)
+        } else if (!checkRowA && !checkRowB && !checkRowC && !checkDiagonalA && !checkDiagonalC && !checkColOne && !checkColTwo && !checkColThree 
+            && board.getBoard().a.every(val => val !== '-')
+            && board.getBoard().b.every(val => val !== '-')
+            && board.getBoard().c.every(val => val !== '-')
+        ) { 
+            console.log(`It's a draw!`)
         } else switchPlayerTurn(), playRound();
     }
 
