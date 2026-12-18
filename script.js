@@ -80,7 +80,12 @@ function GameController() {
             && board.getBoard().c.every(val => val !== '-')
         ) { 
             console.log(`It's a draw!`)
-        } else switchPlayerTurn(), playRound();
+        } else newRound();
+    }
+
+    const newRound = () => {
+        switchPlayerTurn();
+        playRound();
     }
 
     const playRound = () => {
