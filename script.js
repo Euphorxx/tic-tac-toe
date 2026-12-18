@@ -17,7 +17,8 @@ function GameBoard() {
     };
 
     const printBoard = () => {
-        console.log(getBoard())
+        const boardWithValues = [board.a,board.b,board.c].map((row) => [...row]);
+        console.log(boardWithValues);
     }
 
     return { getBoard, placeMarker, printBoard }
