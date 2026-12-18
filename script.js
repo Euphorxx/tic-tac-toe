@@ -54,6 +54,9 @@ function GameController() {
     const players = getPlayers();
 
     let activePlayer = players[0];
+
+    const getActivePlayer = () => activePlayer;
+
     const switchPlayerTurn = () => {
         activePlayer = activePlayer === players[0] ? players[1] : players[0];
     }
@@ -100,7 +103,7 @@ function GameController() {
         console.log(`${players[0].name} vs ${players[1].name}`);
         playRound();
     }
-    return {playGame}
+    return { playGame, getActivePlayer }
 }
     
 GameController().playGame();
