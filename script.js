@@ -142,6 +142,7 @@ function ScreenController() {
             cellButton.classList.add("cell");
             cellButton.dataset.cell = cells[index];
             cellButton.textContent = `${cell}`;
+            if(cellButton.textContent === 'X' || cellButton.textContent === 'O') {cellButton.setAttribute('disabled', 'true')}
             boardDisplay.appendChild(cellButton);
         });
 
@@ -171,7 +172,3 @@ function ScreenController() {
 }
 
 ScreenController();
-
-
-
-
