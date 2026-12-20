@@ -126,7 +126,7 @@ function ScreenController() {
         const board = game.getBoard();
         const activePlayer = game.getActivePlayer();
 
-        playerTurnStatement.textContent = `${activePlayer.name}'s turn:`;
+        playerTurnStatement.textContent = `${activePlayer.name}'s turn...`;
 
         const cells = [];
 
@@ -141,8 +141,10 @@ function ScreenController() {
             const cellButton = document.createElement("button");
             cellButton.classList.add("cell");
             cellButton.dataset.cell = cells[index];
-            cellButton.textContent = `${cell}`;
-            if(cellButton.textContent === 'X' || cellButton.textContent === 'O') {cellButton.setAttribute('disabled', 'true')}
+            cellButton.textContent = ``;
+            if(cell === 'X' || cell === 'O') {cellButton.setAttribute('disabled', 'true')}
+            if (cell === 'X') {cellButton.classList.add('X')} 
+            else if (cell === 'O') {cellButton.classList.add('O')}
             boardDisplay.appendChild(cellButton);
         });
 

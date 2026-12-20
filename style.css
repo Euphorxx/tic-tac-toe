@@ -3,3 +3,61 @@ html, body {
     padding: 0;
     box-sizing: border-box;
 }
+
+body {
+    background-color: #f2b673;
+}
+
+.board, .cell {
+    border-radius: 30px;
+}
+.board {
+    display: grid;
+    background-color: #ffde59;
+    border: #be8348 5px solid;
+    height: 700px;
+    width: 700px;
+    justify-self: center;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: 1fr 1fr 1fr;
+    padding:10px;
+
+}
+
+.cell {
+    background-color: #7d2500;
+    border: #be8348 5px solid;
+    height: 210px;
+    width: 210px;
+    cursor:pointer;
+}
+
+.cell[disabled='true'] {
+    cursor:not-allowed;
+}
+
+h1 {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    font-size: 40px;
+    font-family: 'Courier New', Courier, monospace;
+    padding-top:10px;
+    margin-block:20px;
+    color:#7d2500
+}
+
+.X {
+    background-image: url(images/x.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 220px;
+}
+
+.O {
+    background-image: url(images/o.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 165px;
+}
