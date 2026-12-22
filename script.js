@@ -173,4 +173,12 @@ function ScreenController() {
     updateScreen();
 }
 
-ScreenController();
+startBtnDialog = document.querySelector('#startBtnDialog');
+startBtnDialog.showModal();
+
+startBtnDialog.addEventListener('click', (e) => {
+    if (e.target === startBtn) {
+        setTimeout(() => ScreenController(), 200)
+        startBtnDialog.close();
+    }
+})

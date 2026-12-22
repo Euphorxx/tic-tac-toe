@@ -22,7 +22,6 @@ body {
     align-items: center;
     grid-template-columns: 1fr 1fr 1fr;
     padding:10px;
-
 }
 
 .cell {
@@ -60,4 +59,38 @@ h1 {
     background-repeat: no-repeat;
     background-position: center;
     background-size: 165px;
+}
+
+#startBtnDialog {
+    height: 80px;
+    width: 250px;
+    position: absolute;
+    top:50%;
+    bottom:50%;
+    background:unset;
+    overflow: hidden;
+    border:0px;
+}
+
+#startBtnDialog > button, #startBtnDialog > button:focus  {
+    height: 70px;
+    width: 240px;
+    background-color: #ffde59;
+    border:4px solid #7d2500;
+    border-radius: 10px;
+    font-size: 30px;
+    cursor: pointer;
+    font-family:'Courier New', Courier, monospace;
+    padding-top:5px;
+    transition:all 200ms ease-in-out;
+    outline:none
+}
+
+#startBtnDialog > button:hover {
+    color: red;
+    transform: scale(1.05);
+}
+
+#startBtnDialog::backdrop {
+    background-color: #f2b673;
 }
