@@ -32,8 +32,14 @@ body {
     cursor:pointer;
 }
 
-.cell[disabled='true'] {
-    cursor:not-allowed;
+.cell[disabled='true'], .cell[disabled='true']:hover {
+    transform: scale(1);
+}
+
+.cell:hover {
+    background-color: #a03000;
+        transform: scale(1.02);
+    transition: 200ms ease-in-out;
 }
 
 h1 {
