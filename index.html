@@ -11,6 +11,15 @@
     <dialog id="startBtnDialog">
       <button id='startBtn' commandfor="startBtn" command="close">Start Game</button>
     </dialog>
+    <dialog id="playerNamesDialog">
+        <form method="dialog">
+            <label for="playerOneName">Player One Name</label>
+            <input type="text" id="playerOneName" placeholder="Player One">
+            <label for="playerTwoName">Player Two Name</label>
+            <input type="text" id="playerTwoName" placeholder="Player Two">
+            <button type="submit" id='closePlayerNamesBtn' commandfor="playerNamesDialog" command="close">Enter Game</button>
+        </form>
+    </dialog>
     <div class="container">
         <h1 class="turn-statement"></h1>
         <div class="board"></div>

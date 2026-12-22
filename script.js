@@ -25,12 +25,12 @@ function GameBoard() {
 }
 
 function GameController() {
-
     const board = GameBoard();
 
     const getPlayers = () => {
-        playerOne = prompt('Enter Player One\'s name', 'Player One')
-        playerTwo = prompt('Enter Player Two\'s name', 'Player Two')
+        const playerNames = [playerOneInput.value, playerTwoInput.value]
+        playerOne = playerNames[0];
+        playerTwo = playerNames[1];
         if (playerOne === '' || !playerOne) {
             playerOne = 'Player One'; 
         } else playerOne.trim();
@@ -173,12 +173,27 @@ function ScreenController() {
     updateScreen();
 }
 
-startBtnDialog = document.querySelector('#startBtnDialog');
-startBtnDialog.showModal();
+const startBtnDialog = document.querySelector('#startBtnDialog');
+const startBtn = document.querySelector('#startBtn')
 
-startBtnDialog.addEventListener('click', (e) => {
-    if (e.target === startBtn) {
-        setTimeout(() => ScreenController(), 200)
-        startBtnDialog.close();
-    }
-})
+const playerNamesDialog = document.querySelector('#playerNamesDialog');
+const closePlayerNamesBtn = document.querySelector('#closePlayerNamesBtn');
+const playerOneInput = document.querySelector('#playerOneName');
+const playerTwoInput = document.querySelector('#playerTwoName');
+
+function DialogController() {
+    window.addEventListener('click', (e) => {
+        if (e.target === startBtn) {
+            startBtnDialog.close();
+            playerNamesDialog.showModal()
+        }
+        if (e.target === closePlayerNamesBtn) {
+            e.preventDefault();
+            playerNamesDialog.close(playerOneInput.value,playerTwoInput.value);
+            setTimeout(() => ScreenController(), 200);
+        }
+    })
+};
+
+startBtnDialog.showModal();
+DialogController()

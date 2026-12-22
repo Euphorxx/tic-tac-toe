@@ -6,6 +6,7 @@ html, body {
 
 body {
     background-color: #f2b673;
+    font-family:'Courier New', Courier, monospace;
 }
 
 .board, .cell {
@@ -47,7 +48,6 @@ h1 {
     text-align: center;
     justify-content: center;
     font-size: 40px;
-    font-family: 'Courier New', Courier, monospace;
     padding-top:10px;
     margin-block:20px;
     color:#7d2500
@@ -89,14 +89,69 @@ h1 {
     font-family:'Courier New', Courier, monospace;
     padding-top:5px;
     transition:all 200ms ease-in-out;
-    outline:none
+    outline:none;
 }
 
-#startBtnDialog > button:hover {
-    color: red;
+#startBtnDialog > button:hover, form > button:hover {
+    color:red;
     transform: scale(1.05);
 }
 
 #startBtnDialog::backdrop {
     background-color: #f2b673;
+}
+
+#playerNamesDialog {
+    top:50%;
+    bottom:50%;
+    background-color: #ffde59;
+    border:4px solid #7d2500;
+    border-radius: 10px;
+    font-size: 20px;
+    width: 220px;
+    padding: 40px;
+} 
+
+#playerNamesDialog::backdrop {
+    background-color: #f2b673;
+}
+
+form > label {
+    font-weight: 900;
+}
+
+form > label[for='playerTwoName'] {
+    display: block;
+    margin-top:30px;
+}
+
+form > input {
+    display: block;
+    margin-block:10px;
+    height: 28px;
+    width: 200px;
+    border-radius: 5px;
+    line-height: 1.2em;
+    font-size: 18px;
+    padding-inline: 5px;
+    padding-top:3px;
+    border: black 2px solid;
+    font-family:'Courier New', Courier, monospace;
+}
+
+form > button {
+    position:relative;
+    height: 50px;
+    width: 215px;
+    background-color: #7d2600;
+    border:4px solid #be8348;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    font-family:'Courier New', Courier, monospace;
+    padding-top:5px;
+    transition:all 200ms ease-in-out;
+    display: block;
+    margin-top: 30px;
+    color:#fafafa;
 }
