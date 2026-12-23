@@ -93,7 +93,7 @@ h1 {
     outline:none;
 }
 
-#startBtnDialog > button:hover, form > button:hover {
+#startBtnDialog > button:hover, form > button:hover, #playAgainBtn:hover {
     color:red;
     transform: scale(1.05);
 }
@@ -102,7 +102,7 @@ h1 {
     background-color: #f2b673;
 }
 
-#playerNamesDialog {
+#playerNamesDialog, #playAgainBtnDialog {
     top:50%;
     bottom:50%;
     background-color: #ffde59;
@@ -111,7 +111,26 @@ h1 {
     font-size: 20px;
     width: 220px;
     padding: 40px;
+    outline:none;
 } 
+
+#playAgainBtnDialog {
+    width:400px;
+    height:200px;
+    padding: 30px;
+    padding-bottom: 0;
+    outline:none;
+    font-weight: 900;
+    text-align: center;
+} 
+
+#playAgainBtnDialog button {
+    margin: 30px auto auto;
+}
+
+#playAgainBtnDialog::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
 
 #playerNamesDialog::backdrop {
     background-color: #f2b673;
@@ -140,7 +159,7 @@ form > input {
     font-family:'Courier New', Courier, monospace;
 }
 
-form > button {
+form > button, #playAgainBtn {
     position:relative;
     height: 50px;
     width: 215px;

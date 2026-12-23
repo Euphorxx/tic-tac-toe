@@ -116,7 +116,7 @@ function GameController() {
 }
 
 function ScreenController() {
-    const game = GameController();
+    let game = GameController();
     const playerTurnStatement = document.querySelector('.turn-statement');
     const boardDisplay = document.querySelector('.board');
 
@@ -154,13 +154,39 @@ function ScreenController() {
         function disableBtns() {
             const cellButtons = document.querySelectorAll('.cell');
             cellButtons.forEach((cell) => { cell.setAttribute('disabled', 'true')})
-        }
+        };
+
         if (win) {
-            playerTurnStatement.textContent = `${activePlayer.name} wins!`, disableBtns()
+            playerTurnStatement.textContent = `${activePlayer.name} wins!`,
+            disableBtns(),
+            playAgainBtnDialog.showModal(),
+            addResultStatement(`${activePlayer.name} won that game!`)
         } else if (draw) {
-            playerTurnStatement.textContent = `It's a draw!`, disableBtns()
-        }
+            playerTurnStatement.textContent = `It's a draw!`,
+            disableBtns(),
+            playAgainBtnDialog.showModal(),
+            addResultStatement(`It's a draw!`);
+        };
+
     };
+
+    const resetGame = () => {
+        document.querySelectorAll(".cell").forEach((cell) => {
+            cell.textContent = ``;
+            cell.setAttribute('disabled', 'false')
+            if (cell.classList.contains('X')) {cell.classList.remove('X')};
+            if ((cell.classList.contains('O'))) {cell.classList.remove('O')}
+        });
+        game = GameController();
+        updateScreen();
+    };
+
+    const addResultStatement = (statement)  => {
+        const result = document.querySelector('#result');
+        result.textContent = statement;
+    }
+
+    playAgainBtn.addEventListener('click',resetGame);
 
     function clickHandlerBoard(e) {
         const selectedCell = e.target.dataset.cell;
@@ -180,6 +206,8 @@ const playerNamesDialog = document.querySelector('#playerNamesDialog');
 const closePlayerNamesBtn = document.querySelector('#closePlayerNamesBtn');
 const playerOneInput = document.querySelector('#playerOneName');
 const playerTwoInput = document.querySelector('#playerTwoName');
+const playAgainBtnDialog = document.querySelector('#playAgainBtnDialog')
+const playAgainBtn = document.querySelector('#playAgainBtn');
 
 function DialogController() {
     window.addEventListener('click', (e) => {
@@ -190,7 +218,10 @@ function DialogController() {
         if (e.target === closePlayerNamesBtn) {
             e.preventDefault();
             playerNamesDialog.close(playerOneInput.value,playerTwoInput.value);
-            setTimeout(() => ScreenController(), 200);
+            ScreenController();
+        }
+        if (e.target === playAgainBtn) {
+            playAgainBtnDialog.close()
         }
     })
 };
