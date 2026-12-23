@@ -19,7 +19,7 @@ body {
     border: #be8348 5px solid;
     height: 700px;
     width: 700px;
-    justify-self: center;
+    margin: 0 auto;
     justify-items: center;
     align-items: center;
     grid-template-columns: 1fr 1fr 1fr;
